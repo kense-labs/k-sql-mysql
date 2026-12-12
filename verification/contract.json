@@ -1,0 +1,8 @@
+{
+  "scope": "MySQL 已认证连接的 COM_QUERY 发送和单列文本行解码，区分 NULL 与空字符串。调用方处理列定义、结果集结束和认证。",
+  "domain": "短字符串长度 0 到 15 与剩余字节数 0 到 15。",
+  "mutant": [
+    "    if n >= 251 || n > p.len - 1 || n < p.len - 1 { return false; }",
+    "    if n >= 251 || n >= p.len - 1 || n < p.len - 1 { return false; }"
+  ]
+}
