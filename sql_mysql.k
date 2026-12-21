@@ -4,13 +4,13 @@ import std;
 import net;
 
 struct Row { value: u8[..250] = "", is_null: bool = false }
-fn decode(p: const u8[:], out: Row&) -> bool {
+inline fn decode(p: const u8[:], out: Row&) -> bool {
     if p.len < 1 { return false; } let n = p[0] as i64;
     if n == 251 && p.len == 1 { out = Row { "", true }; return true; }
     if n >= 251 || n > p.len - 1 || n < p.len - 1 { return false; }
     out = Row { p[1..], false }; return true;
 }
-fn query_rows(sock: i64, sql: const u8[:]) -> bool {
+inline fn query_rows(sock: i64, sql: const u8[:]) -> bool {
     if sql.len == 0 || sql.len > 16777214 { return false; }
     let n = sql.len + 1; let head: u8[5] = [n as! u8, (n >> 8) as! u8, (n >> 16) as! u8, 0, 3];
     var b = str(head); b.append(sql); return net::write(sock, b) == b.len;
